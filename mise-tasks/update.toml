@@ -26,24 +26,10 @@ run = "pnpm store prune"
 
 [update]
 description = "すべての環境ツールを更新"
-quiet = true
 run = [
-  "echo '🔄 Starting environment update...'",
-  "echo ''",
-  "echo '🍺 Updating Homebrew...'",
-  "mise run update:brew",
-  "echo ''",
-  "echo '🍎 Updating Mac App Store apps...'",
-  "mise run update:mas",
-  "echo ''",
-  "echo '🐟 Updating fish plugins...'",
-  "mise run update:fisher",
-  "echo ''",
-  "echo '⚡ Updating Neovim plugins...'",
-  "mise run update:nvim",
-  "echo ''",
-  "echo '📦 Pruning pnpm store...'",
-  "mise run update:pnpm",
-  "echo ''",
-  "echo '✅ All updates completed!'",
+  { task = "update:brew" },
+  { task = "update:mas" },
+  { task = "update:fisher" },
+  { task = "update:nvim" },
+  { task = "update:pnpm" },
 ]
