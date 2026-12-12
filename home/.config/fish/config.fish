@@ -6,19 +6,12 @@ set -gx LANG ja_JP.UTF-8
 set -gx RIPGREP_CONFIG_PATH $HOME/.ripgreprc
 set -gx XDG_CONFIG_HOME $HOME/.config
 
-set -g fish_color_command 89b4fa
-set -g fish_color_error f38ba8
-set -g fish_color_param 94e2d5
-set -g fish_color_valid_path a6e3a1
-set -g fish_color_quote f9e2af
-set -g fish_color_operator fab387
-set -g fish_color_redirection f5c2e7
-set -g fish_color_end a6e3a1
-set -g fish_color_selection --background=45475a
-set -g fish_color_search_match --background=45475a
-set -g fish_greeting ""
-
 fish_add_path -g $HOME/.local/bin /opt/homebrew/sbin /opt/homebrew/bin
+
+status is-interactive; or return
+
+fish_config theme choose catppuccin-mocha --color-theme=dark
+set -g fish_greeting ""
 
 alias cat "bat --paging=never"
 alias chrome "open -a 'Google Chrome'"
@@ -56,8 +49,6 @@ abbr --add m mise
 abbr --add p pnpm
 abbr --add u 'cd ..'
 abbr --add x exit
-
-mise activate fish | source
 
 function starship_transient_prompt_func
     starship module character
