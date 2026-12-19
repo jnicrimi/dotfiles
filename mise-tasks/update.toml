@@ -24,6 +24,14 @@ run = 'nvim --headless "+Lazy! sync" +qa'
 description = "pnpm ストアを整理"
 run = "pnpm store prune"
 
+["update:uv"]
+description = "uv キャッシュを整理"
+run = "uv cache prune"
+
+["update:mise"]
+description = "mise キャッシュを整理"
+run = "mise cache prune"
+
 [update]
 description = "すべての環境ツールを更新"
 run = [
@@ -32,4 +40,6 @@ run = [
   { task = "update:fisher" },
   { task = "update:nvim" },
   { task = "update:pnpm" },
+  { task = "update:uv" },
+  { task = "update:mise" },
 ]
