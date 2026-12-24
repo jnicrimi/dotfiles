@@ -1,7 +1,7 @@
 ---
 name: compact-memory
 description: 肥大化した永続メモリを分析し、不要メモリの削除・統合と MEMORY.md インデックスの更新を行う
-allowed-tools: Bash, Read, Grep, Glob, Edit, Write
+allowed-tools: Bash(git log *), Bash(gh pr view *), Read, Grep, Glob
 disable-model-invocation: true
 ---
 

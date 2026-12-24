@@ -1,7 +1,8 @@
 ---
 name: describe-pr
 description: 既存のGitHub PRのタイトルと本文を、PR差分から候補生成して更新する
-allowed-tools: Bash, Read, Grep, Glob
+allowed-tools: Bash(gh pr list *), Bash(gh pr view *), Bash(gh pr diff *), Read, Grep, Glob
+argument-hint: "[pr-number]"
 disable-model-invocation: true
 ---
 
@@ -9,7 +10,8 @@ disable-model-invocation: true
 
 ## Context
 
-- Open PRs: !`gh pr list --state open --json number,title,author --jq '.[] | select(.author.is_bot == false) | "#\(.number) \(.title)"' 2>&1`
+- Open PRs: !`gh pr list --state open --json number,title,author --jq '.[] | select(.author.is_bot == false) | "#\(.number) \(.title)"' 2>&1 || true`
+- 指定されたPR番号: $ARGUMENTS
 
 ## 概要
 
@@ -46,11 +48,15 @@ Conventional Commits形式に準拠する。
 
 ### 1. 対象PRの選択
 
-Contextセクションの `Open PRs` を確認する。
+Contextセクションの `Open PRs` を確認する。`指定されたPR番号` が `Open PRs` に存在する場合は、それを対象PRとして手順2へ進む。
+
+#### PR一覧の取得に失敗した場合
+
+`Open PRs` がPR一覧ではなくエラーメッセージの場合は、その内容をユーザーに伝えて処理を終了する。
 
 #### 対象PRが0件の場合
 
-`Open PRs` が空、または更新可能なPRが取得できない場合は、以下を出力して処理を終了する。
+`Open PRs` が空の場合は、以下を出力して処理を終了する。
 
 ```text
 🤖 PRが見つかりません
@@ -63,7 +69,7 @@ PRを作成してから、再度このスキルを実行してください。
 
 #### 対象PRがある場合
 
-`Open PRs` を番号付きで提示し、ユーザーに対象PRを選ばせる。
+PR番号の指定がない、または該当するPRがない場合は、`Open PRs` を番号付きで提示し、ユーザーに対象PRを選ばせる。
 
 ```text
 🤖 対象PRの選択
@@ -94,7 +100,7 @@ gh pr diff <number> --patch
 
 [template.md](./template.md) の固定テンプレートに従い、差分から各セクションを日本語で埋める。
 
-- **MUST**: 本文に既存の内容がある場合は、それを**そのまま保持**し、新しい本文の末尾に残す（上書きしない）
+- **MUST**: 本文に既存の内容がある場合は、それを**そのまま保持**し、新しい本文の末尾に残す（上書きしない）。ただし、既存の `## リリースノート` セクションは新しい内容に置き換える（再実行時の重複を防ぐため）
 - **MUST**: テンプレートのセクション見出し構成を変更しない
 
 #### 2.2 タイトル候補と本文の提示
@@ -133,10 +139,13 @@ gh pr diff <number> --patch
 選択されたタイトルと生成した本文で、既存PRを更新する。
 
 - タイトルが72文字以内であることを検証する。超過する場合は短縮版を再提示する
-- 本文は `--body-file -` で標準入力から渡し、シェルのクオート崩れを防ぐ
+- 本文は引用符付きのヒアドキュメント（`<<'PR_BODY'`）で渡す。二重引用符で渡すと、本文中のバッククォートや `$()` がコマンドとして実行される
+- タイトルは単一引用符で囲む。タイトルに `'` を含む場合は `'\''` に置き換える
 
 ```bash
-printf '%s' "[本文]" | gh pr edit <number> --title "[タイトル]" --body-file -
+gh pr edit <number> --title '[タイトル]' --body-file - <<'PR_BODY'
+[本文]
+PR_BODY
 ```
 
 ### 4. 完了報告
