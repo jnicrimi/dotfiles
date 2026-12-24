@@ -1,7 +1,7 @@
 ---
 name: create-branch
 description: 変更内容を分析し、適切なGitブランチを作成する
-allowed-tools: Bash, Read, Grep, Glob
+allowed-tools: Bash(git status *), Bash(git diff *), Read, Grep, Glob
 disable-model-invocation: true
 ---
 
@@ -15,10 +15,6 @@ disable-model-invocation: true
 - Changes diff: !`git diff --ignore-all-space --ignore-blank-lines`
 - Staged diff: !`git diff --staged --ignore-all-space --ignore-blank-lines`
 
-## 概要
-
-変更内容を分析し、適切なGitブランチを作成する。
-
 ## ブランチ名規則
 
 [branch-conventions.md](./branch-conventions.md) を参照
@@ -29,7 +25,7 @@ disable-model-invocation: true
 
 Contextセクションを確認。変更がない場合は会話履歴から作業内容を推測。
 
-変更がある場合は、Contextセクションの `Changes diff` と `Staged diff` を参照して差分を確認。
+変更がある場合は、Contextセクションの `Changes diff` と `Staged diff` を参照して差分を確認。未追跡ファイル（Statusの `??`）は差分に含まれないため、Readで内容を確認。
 
 ### 2. ブランチの選択
 

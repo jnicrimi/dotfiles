@@ -1,7 +1,7 @@
 ---
 name: make-commit
 description: 変更内容を分析し、Conventional Commits形式でコミットを作成する
-allowed-tools: Bash, Read, Grep, Glob
+allowed-tools: Bash(git status *), Bash(git diff *), Read, Grep, Glob
 disable-model-invocation: true
 ---
 
@@ -12,10 +12,6 @@ disable-model-invocation: true
 - Status: !`git status --short`
 - Staged: !`git diff --staged --stat`
 - Staged diff: !`git diff --staged --ignore-all-space --ignore-blank-lines`
-
-## 概要
-
-変更内容を分析し、Conventional Commits形式でコミットを作成する。
 
 ## Conventional Commits規則
 
@@ -57,6 +53,8 @@ Contextセクションを確認し、ステージされた変更がない場合�
 ```
 
 ### 3. コミットの作成
+
+ユーザーが番号を選択したら以下を実行。
 
 - 有効な番号が選択された場合
   - 選択されたメッセージでコミットを作成

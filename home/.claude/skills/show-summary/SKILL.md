@@ -1,7 +1,8 @@
 ---
 name: show-summary
 description: ローカルブランチ間の差分を分析し、変更内容を要約する
-allowed-tools: Bash, Read, Grep, Glob
+allowed-tools: Bash(git branch *), Bash(git diff *), Read, Grep, Glob
+argument-hint: "[base-branch]"
 disable-model-invocation: true
 ---
 
@@ -11,16 +12,15 @@ disable-model-invocation: true
 
 - Current branch: !`git branch --show-current`
 - Branches: !`git branch --format='%(refname:short)'`
-
-## 概要
-
-ローカルブランチ間の差分を分析し、変更内容を要約する。
+- 指定されたベースブランチ: $ARGUMENTS
 
 ## 実行手順
 
 ### 1. ベースブランチの選択
 
-Contextセクションを確認。Branchesからカレントブランチを除外したリストを表示。
+Contextセクションを確認。`指定されたベースブランチ` がBranchesに存在し、カレントブランチでなければ、それをベースブランチとして手順2へ進む。
+
+指定がない、または該当するブランチがない場合は、Branchesからカレントブランチを除外したリストを表示。
 
 #### 比較可能なブランチが存在しない場合
 

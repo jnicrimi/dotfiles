@@ -1,7 +1,7 @@
 ---
 name: write-doc
 description: セッションでまとまった内容を技術資料としてマークダウンに書き出す
-allowed-tools: Bash, Read, Grep, Glob, Write
+allowed-tools: Bash(git rev-parse *), Bash(date *), Read, Grep, Glob
 disable-model-invocation: true
 ---
 
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 ## Context
 
-- 出力先ルート: !`git rev-parse --show-toplevel`
+- 出力先ルート: !`git rev-parse --show-toplevel 2>/dev/null || pwd`
 - 本日の日付: !`date +%Y-%m-%d`
 
 ## 概要
@@ -50,15 +50,11 @@ tags: [提案するタグ]
 
 ### 3. frontmatter の付与
 
-本文の先頭に以下の frontmatter を付与する。
-
-- title: 確定したタイトル
-- tags: 確定したタグ（ブロック形式）
-- updated: Context セクションの本日の日付
+[conventions.md](./conventions.md) の frontmatter 書式に従い、確定した title・tags と、Context セクションの本日の日付（updated）を本文の先頭に付与する。
 
 ### 4. ファイル出力
 
-Context セクションの出力先ルート直下に「[ファイル名].md」として書き出す。
+Context セクションの出力先ルート直下に「[ファイル名].md」として書き出す。同名ファイルが既に存在する場合は、上書きするか別名にするかをユーザーに確認する。
 
 ### 5. 完了報告
 
